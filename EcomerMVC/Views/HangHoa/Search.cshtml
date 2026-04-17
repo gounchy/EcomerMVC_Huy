@@ -1,0 +1,44 @@
+﻿@model IEnumerable<EcomerMVC.ViewModels.HangHoaVM>
+@{
+    ViewData["Title"] = "Kết quả tìm kiếm";
+    Layout = "_DanhSachHangHoa";
+}
+
+@section BreadCum {
+    <div class="container-fluid page-header py-5">
+        <h1 class="text-center text-white display-6">Kết quả tìm kiếm</h1>
+        <ol class="breadcrumb justify-content-center mb-0">
+            <li class="breadcrumb-item"><a href="/">Home</a></li>
+            <li class="breadcrumb-item"><a href="/HangHoa">Shop</a></li>
+            <li class="breadcrumb-item active text-white">Search</li>
+        </ol>
+    </div>
+}
+
+<div class="col-12 mb-3">
+    <h3> Tìm thấy <b>@Model.Count()</b> sản phẩm.</h3>
+</div>
+
+@if (!Model.Any())
+{
+    <div class="col-12 text-center text-danger mt-5">
+        <h4>Rất tiếc, không tìm thấy sản phẩm nào phù hợp với từ khóa của bạn!</h4>
+    </div>
+}
+else
+{
+    @await Html.PartialAsync("ProductItems", Model)
+
+    <div class="col-12 wow fadeInUp" data-wow-delay="0.1s">
+        <div class="pagination d-flex justify-content-center mt-5">
+            <a href="#" class="rounded">&laquo;</a>
+            <a href="#" class="active rounded">1</a>
+            <a href="#" class="rounded">2</a>
+            <a href="#" class="rounded">3</a>
+            <a href="#" class="rounded">4</a>
+            <a href="#" class="rounded">5</a>
+            <a href="#" class="rounded">6</a>
+            <a href="#" class="rounded">&raquo;</a>
+        </div>
+    </div>
+}

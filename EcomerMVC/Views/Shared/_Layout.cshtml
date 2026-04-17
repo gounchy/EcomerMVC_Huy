@@ -1,0 +1,38 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <partial name="_Header" />
+</head>
+<body>
+    <!-- Spinner Start -->
+    @* <partial name="_Spinner" /> *@
+    <!-- Spinner End -->
+    <!-- Topbar Start -->
+    <partial name="_Topbar" />
+    <!-- Topbar End -->
+    <!-- Navbar & Hero Start -->
+    <partial name="_NavbarAndHero" />
+    <!-- Navbar & Hero End -->
+    
+
+    <div class="container">
+        <main role="main" class="pb-3">
+            @* <partial name="_OurProducts"/> *@
+            @RenderBody()
+        </main>
+    </div>
+
+    <!-- Footer Start -->
+    <partial name="_Footer"/>
+    <!-- Footer End-->
+
+    <!-- Copyright Start -->
+    <partial name="_Copyright" />
+    <!-- Copyright End -->
+
+    <a href="#" class="btn btn-primary btn-lg-square back-to-top"><i class="fa fa-arrow-up"></i></a>
+
+    <partial name="_Script" />
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

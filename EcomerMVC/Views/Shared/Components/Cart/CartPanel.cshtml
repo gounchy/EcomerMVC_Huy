@@ -1,0 +1,11 @@
+﻿@model EcomerMVC.ViewModels.CartModel
+
+<a asp-controller="Cart" asp-action="Index" class="text-muted d-flex align-items-center justify-content-center text-decoration-none">
+    <span class="position-relative rounded-circle btn-md-square border d-flex align-items-center justify-content-center">
+        <i class="fas fa-shopping-cart"></i>
+
+        <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger text-white" style="font-size: 0.75rem;">
+            @Model.Quantity
+        </span>
+    </span>
+</a>

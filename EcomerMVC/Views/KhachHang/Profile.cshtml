@@ -1,0 +1,93 @@
+﻿@model EcomerMVC.ViewModels.ProfileVM
+@{
+    ViewData["Title"] = "Hồ sơ của tôi";
+}
+
+<div class="container-fluid bg-light py-5">
+    <div class="container py-5">
+        <div class="row justify-content-center">
+            <div class="col-lg-8 col-xl-6">
+
+                @if (TempData["ThongBao"] != null)
+                {
+                    <div class="alert alert-success alert-dismissible fade show" role="alert">
+                        <i class="fa fa-check-circle me-2"></i><strong>Tuyệt vời!</strong> @TempData["ThongBao"]
+                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                    </div>
+                }
+
+                <div class="card border-0 shadow-sm rounded-4 overflow-hidden">
+                    <div class="card-header bg-primary text-white text-center py-4">
+                        <h3 class="mb-0 text-white">Quản Lý Hồ Sơ</h3>
+                    </div>
+
+                    <div class="card-body p-5">
+                        <form asp-action="Profile" method="post" enctype="multipart/form-data">
+                            <div class="text-danger mb-3" asp-validation-summary="ModelOnly"></div>
+
+                            <input type="hidden" asp-for="MaKh" />
+
+                            <div class="text-center mb-4">
+                                @if (string.IsNullOrEmpty(Model.HinhMacDinh))
+                                {
+                                    <div class="bg-secondary text-white rounded-circle d-inline-flex align-items-center justify-content-center mx-auto shadow" style="width: 130px; height: 130px;">
+                                        <i class="fa fa-user fa-4x"></i>
+                                    </div>
+                                }
+                                else
+                                {
+                                    <img src="~/Hinh/KhachHang/@Model.HinhMacDinh" alt="Avatar" class="rounded-circle shadow object-fit-cover" style="width: 130px; height: 130px;" />
+                                }
+                                <div class="mt-3">
+                                    <label asp-for="HinhDaiDien" class="form-label btn btn-sm btn-outline-primary rounded-pill px-3 cursor-pointer">Đổi ảnh đại diện</label>
+                                    <input asp-for="HinhDaiDien" type="file" class="d-none">
+                                </div>
+                            </div>
+
+                            <hr class="mb-4">
+
+                            <div class="mb-3">
+                                <label class="form-label fw-bold"><i class="fa fa-id-badge text-primary me-2"></i>Mã Khách Hàng</label>
+                                <input asp-for="MaKh" class="form-control bg-light" disabled>
+                            </div>
+
+                            <div class="mb-3">
+                                <label asp-for="HoTen" class="form-label fw-bold"><i class="fa fa-user text-primary me-2"></i>Họ và Tên <sup class="text-danger">*</sup></label>
+                                <input asp-for="HoTen" class="form-control">
+                                <span asp-validation-for="HoTen" class="text-danger"></span>
+                            </div>
+
+                            <div class="mb-3">
+                                <label asp-for="Email" class="form-label fw-bold"><i class="fa fa-envelope text-primary me-2"></i>Email <sup class="text-danger">*</sup></label>
+                                <input asp-for="Email" class="form-control">
+                                <span asp-validation-for="Email" class="text-danger"></span>
+                            </div>
+
+                            <div class="mb-3">
+                                <label asp-for="DienThoai" class="form-label fw-bold"><i class="fa fa-phone text-primary me-2"></i>Điện thoại</label>
+                                <input asp-for="DienThoai" class="form-control">
+                                <span asp-validation-for="DienThoai" class="text-danger"></span>
+                            </div>
+
+                            <div class="mb-4">
+                                <label asp-for="DiaChi" class="form-label fw-bold"><i class="fa fa-map-marker-alt text-primary me-2"></i>Địa chỉ</label>
+                                <input asp-for="DiaChi" class="form-control">
+                                <span asp-validation-for="DiaChi" class="text-danger"></span>
+                            </div>
+
+                            <div class="d-flex justify-content-between gap-2">
+                                <a asp-controller="HangHoa" asp-action="Index" class="btn btn-secondary rounded-pill px-4 py-2 flex-grow-1">
+                                    Hủy bỏ
+                                </a>
+                                <button type="submit" class="btn btn-primary rounded-pill px-4 py-2 flex-grow-1">
+                                    <i class="fa fa-save me-2"></i>Cập nhật
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>

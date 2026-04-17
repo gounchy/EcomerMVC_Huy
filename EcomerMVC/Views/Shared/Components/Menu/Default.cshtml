@@ -1,0 +1,20 @@
+﻿@model IEnumerable<EcomerMVC.ViewModels.MenuVM>
+
+<div class="wow fadeInUp" data-wow-delay="0.1s">
+    <div class="product-categories mb-4">
+        <h4>Danh mục</h4>
+        <ul class="list-unstyled">
+            @foreach (var item in Model)
+            {
+                <li>
+                    <div class="categories-item">
+                        <a asp-controller="HangHoa" asp-action="Index" asp-route-loai="@item.MaLoai" class="text-dark">
+                            <i class="fas fa-apple-alt text-secondary me-2"></i>@item.TenLoai
+                        </a>
+                        <span>(@item.SoLuong)</span>
+                    </div>
+                </li>
+            }
+        </ul>
+    </div>
+</div>
